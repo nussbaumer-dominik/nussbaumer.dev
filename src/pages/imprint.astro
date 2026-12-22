@@ -9,11 +9,11 @@ import Header from "../components/Header.astro";
         <div class="motion-preset-slide-up-md motion-duration-500">
             <Header/>
         </div>
-        <main class="motion-preset-slide-up-md motion-duration-500 motion-delay-100">
+        <main id="main" class="motion-preset-slide-up-md motion-duration-500 motion-delay-100">
             <h2 class="text-2xl font-semibold mb-8">Imprint</h2>
 
             <div class="space-y-6">
-                <SectionElement title="GENERAL">
+                <SectionElement headingLevel="h3" title="GENERAL">
                     <p class="text-gray-900">
                         Dominik Nussbaumer<br/>
                         Feldgasse 22<br/>
@@ -21,13 +21,13 @@ import Header from "../components/Header.astro";
                         Austria
                     </p>
                 </SectionElement>
-                <SectionElement title="CONTACT">
+                <SectionElement headingLevel="h3" title="CONTACT">
                     <p class="text-gray-900">
                         Email: dominik@nussbaumer.dev
                     </p>
                 </SectionElement>
 
-                <SectionElement title="DISPUTES">
+                <SectionElement headingLevel="h3" title="DISPUTES">
                     <p class="text-gray-900">
                         The European Commission provides a platform for online dispute resolution (OS):
                         <a href="https://ec.europa.eu/consumers/odr/" class="text-blue-600 hover:underline ml-1"

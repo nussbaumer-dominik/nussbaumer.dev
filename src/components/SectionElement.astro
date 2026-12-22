@@ -1,8 +1,8 @@
 ---
-const {title, isMobile, id} = Astro.props
+const {title, isMobile, id, headingLevel: Heading = "h2"} = Astro.props
 ---
 <section id={id} class:list={["mb-10 lg:relative scroll-mt-12", {"md:flex": isMobile}]}>
-    <h2
+    <Heading
             class:list={[
                 "text-sm font-semibold text-gray-500 mb-4 lg:mb-0",
                 {"hidden lg:block absolute": isMobile},
@@ -10,6 +10,6 @@ const {title, isMobile, id} = Astro.props
             ]} style="left:-20%"
     >
         {title}
-    </h2>
+    </Heading>
     <slot/>
 </section>
