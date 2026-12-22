@@ -1,4 +1,4 @@
-import {createSignal, onCleanup, onMount} from "solid-js";
+import {createSignal, onSettled} from "solid-js";
 
 export const ScreenSize = () => {
     const [width, setWidth] = createSignal(0);
@@ -9,13 +9,11 @@ export const ScreenSize = () => {
         setHeight(window.innerHeight);
     };
 
-    onMount(() => {
+    onSettled(() => {
         updateDimensions();
         window.addEventListener("resize", updateDimensions);
 
-        onCleanup(() => {
-            window.removeEventListener("resize", updateDimensions);
-        });
+        return () => window.removeEventListener("resize", updateDimensions);
     });
 
     return (
